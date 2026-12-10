@@ -1,0 +1,241 @@
+<!doctype html><html lang="de"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Break-even-ROAS berechnen: warum der Durchschnitt täuscht | Datarix</title><meta name="description" content="Break-even-ROAS berechnen ohne Durchschnittsmarge: So leiten Sie die Schwelle je Produktgruppe und Kampagne aus Shop- und Werbedaten ab."><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Break-even-ROAS berechnen: warum der Durchschnitt täuscht", "description": "Break-even-ROAS berechnen ohne Durchschnittsmarge: So leiten Sie die Schwelle je Produktgruppe und Kampagne aus Shop- und Werbedaten ab.", "datePublished": "2026-12-10", "author": {"@type": "Person", "name": "Stefan Buchholz"}, "publisher": {"@type": "Organization", "name": "Datarix GmbH", "url": "https://datarix.org/"}, "mainEntityOfPage": "https://datarix.org/artikel/break-even-roas-berechnen/", "image": "https://datarix.org/artikel/break-even-roas-berechnen/abb1-was-von-100-euro-bleibt.png", "keywords": "Break-even-ROAS berechnen, Ziel-ROAS berechnen, ROAS nach Retouren, Grenz-ROAS, Break-even-ROAS Produktgruppe, Deckungsbeitrag Werbung"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich den Break-even-ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie den Bestellwert, so wie ihn Ihr Werbekonto meldet, durch den Deckungsbeitrag vor Werbung. Der Deckungsbeitrag ist der Nettoumsatz nach Retouren minus Wareneinsatz, Versand, Zahlungsgebühren und Retourenkosten. Rechnen Sie das je Produktgruppe, wenn Marge oder Retourenquote zwischen den Gruppen deutlich auseinandergehen."}}, {"@type": "Question", "name": "Warum ist der ROAS im Werbekonto höher als im Shop?", "acceptedAnswer": {"@type": "Answer", "text": "Werbekonten melden den Kaufwert meist brutto und vor Retouren, zählen oft auch View-Through-Käufe und rechnen dieselbe Bestellung teils mehreren Kanälen zu. Im Beispiel dieses Artikels lag der gemeldete Wert 17 Prozent über dem, was im Shop über die Kampagnen ankam."}}, {"@type": "Question", "name": "Wie berechne ich den Ziel-ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "Ziel-ROAS = Bestellwert ÷ (Deckungsbeitrag vor Werbung − gewünschter Gewinn). Den Gewinn setzen Sie als Anteil am Nettoumsatz an, etwa 10 Prozent. In Google Ads tragen Sie den Wert in Prozent ein, aus 3,5 werden 350 %."}}, {"@type": "Question", "name": "Was ist der Grenz-ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "Der Grenz-ROAS misst, wie viel Umsatz der zuletzt ausgegebene Euro bringt. Er liegt fast immer unter dem Durchschnitts-ROAS. Liegt er unter dem Break-even, verliert das zusätzliche Budget Geld, auch wenn die Kampagne im Schnitt profitabel aussieht."}}]}]</script><script defer src="https://cloud.umami.is/script.js" data-website-id="eb66e812-d8f4-4c2d-8a75-fb05d68a933d" data-domains="datarix.org"></script><link rel="preload" href="/assets/fonts/saira-latin-4.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin-2.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/fonts.css"><link rel="canonical" href="https://datarix.org/artikel/break-even-roas-berechnen/"><link rel="stylesheet" href="/assets/base.css"><style>
+.crumb{font-size:14px;color:var(--mu);padding-top:34px}.crumb a:hover{color:var(--pu)}
+.dh{padding-top:14px;padding-bottom:10px}.dh h1{font-size:clamp(32px,4.6vw,52px);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:12px 0 14px;max-width:22ch}
+.dh p.l{font-size:19px;color:var(--mu);max-width:680px}
+.dg{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;padding-top:30px;padding-bottom:30px;align-items:start}
+.dg h2{font-size:22px;margin:26px 0 6px}.dg h2:first-child{margin-top:0}.dg p{color:var(--ink)}
+.figs{display:grid;gap:18px}.figs figure img{padding:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{font-family:Saira;font-weight:600;font-size:14px;padding:7px 15px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);transition:.2s}.chip:hover{border-color:var(--cy-d);color:var(--cy-d)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(47,47,65,.12)}
+.card .vis{background:#fff;border-bottom:1px solid var(--line);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden}.card .vis img{width:100%;height:100%;object-fit:contain;padding:6px}
+.card .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}.card h3{font-size:18px;line-height:1.3;font-weight:600}.card p{font-size:14.5px;color:var(--mu);line-height:1.5}
+.card .more{margin-top:auto;font-family:Saira;font-size:14px;font-weight:600;color:var(--pu-d)}.card .more::after{content:" →"}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.shot .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#f1f0f6;border-bottom:1px solid var(--line);font-size:12px;color:var(--mu)}.shot .bar i{width:10px;height:10px;border-radius:50%;background:#d6d3e4;display:block}
+.shot .body{aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;background:repeating-linear-gradient(135deg,#faf9fd 0 14px,#f4f2fa 14px 28px);color:var(--mu);font-size:14px}.shot .body b{font-family:Saira;font-size:18px;color:var(--ink)}
+.phold{font-size:12px;color:var(--cy-d);font-family:Saira;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.art{max-width:760px;margin:0 auto;padding-top:20px;padding-bottom:30px}.art p{margin:0 0 18px;font-size:18px}.art figure{margin:22px 0 28px}
+.todo{background:#fff8e6;border:1px dashed #e2b93b;border-radius:12px;padding:10px 14px;font-size:14px;margin:18px 0}
+.frame{margin:0 0 18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(47,47,65,.08)}
+.fbar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#f1f0f6;border-bottom:1px solid var(--line);font-size:12px;color:var(--mu)}.fbar i{width:10px;height:10px;border-radius:50%;background:#d6d3e4;display:block}.fbar span{margin-left:8px}
+.fbody{background:repeating-linear-gradient(135deg,#faf9fd 0 14px,#f4f2fa 14px 28px);padding:14px;display:flex;justify-content:center}.figs .frame .fbody img,.frame .fbody img{display:block;width:auto;max-width:100%;height:auto;border:0;padding:0;background:none;border-radius:6px}
+.fbody.dk{background:#0f1626}.src{display:block;margin-top:4px;font-size:12px}.src a{text-decoration:underline;text-underline-offset:3px}.frame figcaption{padding:10px 14px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--mu);background:#fff}
+.card .vis.tv{padding:0;background:repeating-linear-gradient(135deg,#faf9fd 0 14px,#f4f2fa 14px 28px)}.card .vis.tv.dk{background:#0f1626}.card .vis.tv img{width:100%;height:100%;object-fit:contain;padding:8px;border:0}
+.il{color:var(--pu-d);text-decoration:underline;text-decoration-color:rgba(151,89,228,.35);text-underline-offset:3px}.il:hover{text-decoration-color:currentColor}
+ul.tl{margin:6px 0 14px 20px}ul.tl li{margin:4px 0}.faq details{border-top:1px solid var(--line);padding:12px 4px}.faq summary{cursor:pointer;font-family:Saira;font-weight:600;font-size:17px}.faq details p{margin:8px 0 0;color:var(--mu)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 26px}.facts div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.facts dt{font-family:Saira;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}.facts dd{margin:2px 0 0;font-weight:500}
+.agenda{display:grid;gap:12px;margin:10px 0 24px}.mod{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}.mod>b{font-family:Saira;font-size:20px;color:var(--pu);min-width:26px}.mod h3{font-size:17px;margin-bottom:4px}.mod p{font-size:15px;color:var(--mu);margin:0 0 6px}.mod ul{margin:4px 0 0 18px;font-size:15px;color:var(--ink)}
+.dg.one{grid-template-columns:minmax(0,820px)}.sidebox{position:sticky;top:90px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 34px rgba(47,47,65,.07)}.sidebox h3{font-size:18px;margin-bottom:12px}.sidebox .facts{grid-template-columns:1fr;margin-bottom:16px}.sidebox .btn{display:block;text-align:center}
+.sidecards{display:grid;gap:14px}.sc{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:.2s}.sc:hover{border-color:var(--pu);transform:translateY(-2px)}.sc b{font-family:Saira;font-size:18px;color:var(--pu-d)}.sc span{font-size:14px;color:var(--mu)}
+mark.td{background:#fff1b8;padding:0 3px;border-radius:3px}
+.acards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 50px rgba(47,47,65,.07);border-top:5px solid var(--pu)}.acard.bi{border-top-color:var(--cy)}
+.acard h2{font-size:28px;line-height:1.15;margin-top:4px}.acard h2 a:hover{color:var(--pu)}.acard .al{color:var(--mu)}.acard .btn{align-self:flex-start;margin-top:8px}
+.svc{list-style:none;margin:4px 0 0}.svc li{border-top:1px solid var(--line)}
+.svc a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 6px;transition:.2s;border-radius:8px}
+.svc a b{font-family:Saira;font-size:16px;font-weight:500;color:var(--pu-d);text-decoration:underline;text-decoration-color:rgba(151,89,228,.35);text-underline-offset:4px;text-decoration-thickness:1px}.svc a:hover b{text-decoration-color:currentColor}
+.acard.bi .svc a b{color:var(--cy-d)}.svc a small{font-size:13px;color:var(--mu);text-align:right}.svc a::after{content:"→";order:3;font-weight:500;color:var(--pu)}.acard.bi .svc a::after{color:var(--cy-d)}
+.svc a:hover{background:var(--pu-l)}.acard.bi .svc a:hover{background:var(--cy-l)}
+.subtabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 4px}.subtabs a{font-family:Saira;font-weight:600;padding:9px 20px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--mu)}.subtabs a:hover{color:var(--ink);border-color:var(--ink)}.subtabs a.on{background:var(--ink);color:#fff;border-color:transparent}
+@media(max-width:920px){.dg,.cards,.acards{grid-template-columns:1fr}.svc a{flex-direction:column;gap:2px}.svc a small{text-align:left}}
+</style><meta property="og:type" content="article"><meta property="og:title" content="Break-even-ROAS berechnen: warum der Durchschnitt täuscht"><meta property="og:description" content="Break-even-ROAS berechnen ohne Durchschnittsmarge: So leiten Sie die Schwelle je Produktgruppe und Kampagne aus Shop- und Werbedaten ab."><meta property="og:url" content="https://datarix.org/artikel/break-even-roas-berechnen/"><meta property="og:image" content="https://datarix.org/artikel/break-even-roas-berechnen/abb1-was-von-100-euro-bleibt.png"><link rel="alternate" type="application/rss+xml" title="Datarix Artikel" href="https://datarix.org/artikel/index.xml"></head><body>
+<header><div class="wrap"><a href="index.html"><img src="/assets/logo_website_arial.svg" alt="Datarix"></a><button class="burger" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menü">☰</button><nav><a class="" href="leistungen.html">Leistungen</a><a class="" href="technologien.html">Technologien</a><a class="" href="wissen.html">Wissen</a><a class="" href="leistung-schulungen.html">Schulungen</a><a class="" href="artikel/">Artikel</a><a class="" href="index.html#kontakt">Kontakt</a></nav></div></header>
+<main><div class="wrap crumb"><a href="index.html">Start</a> / <a href="artikel/">Artikel</a> / Break-even-ROAS berechnen: warum der Durchschnitt täuscht</div><div class="wrap dh"><span class="tagx t-ec">E-Commerce</span><h1 style="max-width:28ch">Break-even-ROAS berechnen: warum der Durchschnitt täuscht</h1><p class="l">Break-even-ROAS berechnen ohne Durchschnittsmarge: So leiten Sie die Schwelle je Produktgruppe und Kampagne aus Shop- und Werbedaten ab.</p><p class="ameta">10. Dezember 2026 · KW 50/2026 · 9 Min. Lesezeit · Stefan Buchholz</p></div><style>
+.art h2{font-size:26px;line-height:1.2;margin:38px 0 14px}.art h3{font-size:20px;margin:26px 0 10px}
+.art ul,.art ol{margin:0 0 18px 22px;font-size:18px}.art li{margin:6px 0}
+.art table{border-collapse:collapse;margin:10px 0 26px;font-size:14px;display:block;overflow-x:auto;max-width:100%}
+.art th,.art td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.art th{white-space:normal;vertical-align:bottom;line-height:1.25;font-family:Saira;font-weight:600;background:#faf9fd}
+.art pre{background:#f6f5fb;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;margin:0 0 20px}
+.art code{font-size:.92em;background:#f3f1fa;padding:1px 5px;border-radius:5px}.art pre code{background:none;padding:0}
+.art img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:10px 0 26px}
+.art strong{font-weight:600}.art hr{border:0;border-top:1px solid var(--line);margin:34px 0}.art em{color:var(--mu)}
+.ameta{color:var(--mu);font-size:15px;margin-top:10px}.alist{display:flex;flex-direction:column;gap:18px;max-width:860px}
+.aitem{display:grid;grid-template-columns:220px 1fr;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;align-items:center}
+.aitem img{width:100%;border-radius:12px;border:1px solid var(--line)}.aitem h2{font-size:22px;line-height:1.2;margin:6px 0}.aitem p{color:var(--mu)}
+@media(max-width:720px){.aitem{grid-template-columns:1fr}}
+</style><div class="wrap art"><p>Im Werbekonto sieht alles gut aus. Über alle Kampagnen meldet es einen ROAS von 4,8, aus jedem Euro Werbung werden also scheinbar fast fünf Euro Umsatz. Trotzdem ist am Monatsende weniger Geld da, als diese Zahl erwarten lässt. Wer der Lücke nachgeht, landet früher oder später bei der Frage, ab welchem ROAS sich Werbung überhaupt lohnt, und muss dafür den Break-even-ROAS berechnen.</p>
+<p>Für diese Schwelle gibt es eine bekannte Faustformel: 1 geteilt durch die Marge. Bei 25 Prozent Marge liegt sie also bei 4, und alles darüber gilt als profitabel. Die Formel ist nicht falsch. In vielen Shops führt sie trotzdem zu falschen Entscheidungen, weil sie zwei Dinge voraussetzt, die selten zutreffen: dass das ganze Sortiment ungefähr dieselbe Marge hat und dass der ROAS im Werbekonto stimmt.</p>
+<p>Wie groß der Unterschied werden kann, haben wir an einem simulierten Onlineshop durchgerechnet. Nach der Faustformel arbeiten dort fünf von sieben Kampagnen profitabel. Rechnet man mit den tatsächlichen Shopdaten und einer eigenen Schwelle je Kampagne, sind es nur drei, und das gesamte Werbeprogramm hat in sechs Monaten rund 12.000 Euro mehr gekostet, als es eingebracht hat. Woher diese Abweichung kommt und wie man den Break-even-ROAS stattdessen aus den eigenen Bestell-, Retouren- und Werbedaten ableitet, erklären wir Schritt für Schritt.</p>
+<h2>Worum es eigentlich geht</h2>
+<p>Der ROAS (Return on Ad Spend) setzt den Umsatz einer Kampagne ins Verhältnis zu ihren Kosten. Ein ROAS von 4 bedeutet, dass 1.000 Euro Werbung 4.000 Euro Umsatz gebracht haben. Ob das gut ist, verrät die Zahl allein aber nicht. Von den 4.000 Euro müssen ja noch die Ware, der Versand, die Zahlungsgebühren und die Retouren bezahlt werden. Erst was danach übrig bleibt, der Deckungsbeitrag, steht überhaupt für die Werbung zur Verfügung.</p>
+<p>Der Break-even-ROAS markiert den Punkt, an dem dieser Deckungsbeitrag die Werbekosten gerade deckt. Liegt eine Kampagne darüber, verdient sie Geld. Liegt sie darunter, kostet sie Geld, auch wenn sie viel Umsatz bringt. Damit ist der Break-even-ROAS die Zahl, die aus einem Umsatzziel ein Gewinnziel macht, und gehört zu den wichtigsten Stellgrößen bei Google Ads und Meta. Umso ärgerlicher ist es, wenn sie falsch berechnet ist.</p>
+<h2>Break-even-ROAS berechnen: Formel und richtige Basis</h2>
+<p>Am Break-even bezahlt der Deckungsbeitrag einer Bestellung genau ihre Werbekosten. Daraus ergibt sich die Formel:</p>
+<p><strong>Break-even-ROAS = Bestellwert ÷ Deckungsbeitrag vor Werbung</strong></p>
+<p>Entscheidend ist, dass Zähler und Nenner zueinander passen. Im Zähler steht der Bestellwert so, wie Google oder Meta ihn melden, in der Regel also brutto, mit Versand und vor Retouren. Nur dann lässt sich das Ergebnis direkt mit dem ROAS im Werbekonto vergleichen. Im Nenner steht dagegen, was tatsächlich hängen bleibt: der Nettoumsatz nach Retouren abzüglich Wareneinsatz, Versand, Zahlungsgebühren und Kosten für Rücksendungen. Wer oben mit Netto und unten mit der Bruttomarge rechnet, kommt schnell auf eine Schwelle, die um ein Drittel zu niedrig liegt.</p>
+<p>Für den Ziel-ROAS zieht man vom Deckungsbeitrag zusätzlich den Gewinn ab, der nach der Werbung übrig bleiben soll:</p>
+<p><strong>Ziel-ROAS = Bestellwert ÷ (Deckungsbeitrag vor Werbung − gewünschter Gewinn)</strong></p>
+<p>So weit steht das in jedem ROAS-Rechner. Der Haken liegt in einer Annahme, die diese Rechner stillschweigend treffen: dass es für den ganzen Shop eine einzige Marge gibt.</p>
+<h2>Warum eine Durchschnittsmarge in die Irre führt</h2>
+<p>Um das greifbar zu machen, haben wir einen Shop simuliert, wie er im Onlinehandel häufig vorkommt. Er verkauft Pflegeprodukte, Geschenksets, Elektronikzubehör und Mode. In sechs Monaten kommen gut 15.000 Bestellungen mit einem Bestellwert von 2,07 Mio. Euro zusammen, beworben über sieben Kampagnen bei Google und Meta. Die Daten sind erfunden, folgen aber typischen Mustern aus der Praxis.</p>
+<p><img alt="Gestapelte Balken je Produktgruppe: Von 100 Euro Bestellwert bleiben bei Pflege 52 Euro, bei Geschenken 36, bei Elektronik 20, bei Mode 18 und im Shop-Schnitt 24 Euro vor Werbung." src="/artikel/break-even-roas-berechnen/abb1-was-von-100-euro-bleibt.png" /></p>
+<p>Im Durchschnitt bleiben von 100 Euro Bestellwert vor Werbung 24 Euro übrig. Daraus ergibt sich für den gesamten Shop ein Break-even-ROAS von 4,13. Schaut man sich die einzelnen Produktgruppen an, stellt man allerdings fest, dass diese Zahl auf keine von ihnen wirklich zutrifft:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Produktgruppe</th>
+<th style="text-align: right;">Retourenquote (Wert)</th>
+<th style="text-align: right;">bleibt von 100 €</th>
+<th style="text-align: right;">Break-even-ROAS</th>
+<th style="text-align: right;">Ziel-ROAS (10 % Gewinn)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pflege</td>
+<td style="text-align: right;">3 %</td>
+<td style="text-align: right;">52 €</td>
+<td style="text-align: right;">1,91</td>
+<td style="text-align: right;">2,26 (226 %)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Geschenke</td>
+<td style="text-align: right;">4 %</td>
+<td style="text-align: right;">36 €</td>
+<td style="text-align: right;">2,74</td>
+<td style="text-align: right;">3,52 (352 %)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Elektronik</td>
+<td style="text-align: right;">8 %</td>
+<td style="text-align: right;">20 €</td>
+<td style="text-align: right;">5,01</td>
+<td style="text-align: right;">8,15 (815 %)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mode</td>
+<td style="text-align: right;">45 %</td>
+<td style="text-align: right;">18 €</td>
+<td style="text-align: right;">5,64</td>
+<td style="text-align: right;">7,60 (760 %)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shop gesamt</td>
+<td style="text-align: right;">23 %</td>
+<td style="text-align: right;">24 €</td>
+<td style="text-align: right;">4,13</td>
+<td style="text-align: right;">5,64 (564 %)</td>
+</tr>
+</tbody>
+</table>
+<p>Bei Mode geht der größte Teil durch Retouren verloren, gemessen am Warenwert kommen 45 Prozent zurück. Elektronik wird dagegen kaum zurückgeschickt und landet trotzdem bei einer ähnlich hohen Schwelle, weil schon der Einkaufspreis rund die Hälfte des Verkaufspreises ausmacht. Die Ursachen sind also völlig verschieden, das Ergebnis ist dasselbe: Beide Gruppen brauchen einen ROAS von etwa 5, während Pflegeprodukte schon ab knapp 2 Geld verdienen.</p>
+<p>Ein Detail wirkt auf den ersten Blick widersprüchlich. Beim Ziel-ROAS liegt Elektronik vor Mode, obwohl Mode die höhere Break-even-Schwelle hat. Das liegt daran, dass wir den gewünschten Gewinn auf den Umsatz beziehen, der nach Retouren tatsächlich bleibt. Bei Elektronik ist das fast der gesamte Umsatz, entsprechend höher fällt der Gewinnanspruch aus.</p>
+<p><img alt="Balkendiagramm Break-even-ROAS je Produktgruppe: Pflege 1,91, Geschenke 2,74, Elektronik 5,01, Mode 5,64, Shop-Durchschnitt 4,13 als gestrichelte Linie." src="/artikel/break-even-roas-berechnen/abb2-break-even-je-produktgruppe.png" /></p>
+<p>Wer für alle Kampagnen mit 4,13 als Schwelle arbeitet, beurteilt Pflegekampagnen also zu streng und Mode- und Elektronikkampagnen zu großzügig.</p>
+<h2>Was das Werbekonto meldet und was im Shop ankommt</h2>
+<p>Die zweite Verzerrung liegt auf der anderen Seite der Rechnung, nämlich beim ROAS selbst. Über alle sieben Kampagnen meldeten die Werbekonten einen ROAS von 4,82. Verglichen mit dem Break-even von 4,13 scheint also reichlich Spielraum zu bestehen. Ordnet man jedoch die Bestellungen im Shop über den Parameter <code>utm_campaign</code> den einzelnen Kampagnen zu, kommt man nur auf 4,12. Die Werbekonten melden 17 Prozent mehr Umsatz, als im Shop über diese Kampagnen tatsächlich bestellt wurde. Dafür gibt es meist mehrere Gründe: Die Plattformen zählen Bruttowerte vor Retouren, sie rechnen auch Käufe an, bei denen jemand die Anzeige nur gesehen hat (View-Through), und Google und Meta beanspruchen teilweise dieselbe Bestellung für sich.</p>
+<p>Hinzu kommt, dass die Kampagnen nicht den Durchschnitt des Shops verkaufen. Die großen Budgets fließen ausgerechnet in Mode und Elektronik, also in die Gruppen mit den hohen Schwellen. Für den tatsächlich beworbenen Produktmix liegt der Break-even deshalb bei 4,29 und nicht bei 4,13. Unterm Strich hat das Werbeprogramm in sechs Monaten rund 12.000 Euro mehr gekostet, als es an Deckungsbeitrag eingebracht hat. Im Werbekonto ist davon nichts zu erkennen.</p>
+<p><img alt="Je Kampagne: ROAS laut Werbekonto als offener Kreis, ROAS laut Shop als gefüllter Punkt, eigener Break-even als senkrechter Strich. Vier Kampagnen liegen rot unter ihrer Schwelle." src="/artikel/break-even-roas-berechnen/abb3-kampagnen-gemeldet-vs-shop.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Kampagne</th>
+<th style="text-align: right;">Kosten</th>
+<th style="text-align: right;">ROAS Werbekonto</th>
+<th style="text-align: right;">ROAS Shop</th>
+<th style="text-align: right;">Break-even Kampagne</th>
+<th style="text-align: left;">Urteil mit Durchschnitt</th>
+<th style="text-align: right;">nach Werbung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">pmax-alle</td>
+<td style="text-align: right;">73.995 €</td>
+<td style="text-align: right;">4,31</td>
+<td style="text-align: right;">3,78</td>
+<td style="text-align: right;">4,33</td>
+<td style="text-align: left;">profitabel</td>
+<td style="text-align: right;">−9.456 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">shopping-mode</td>
+<td style="text-align: right;">63.266 €</td>
+<td style="text-align: right;">4,22</td>
+<td style="text-align: right;">3,83</td>
+<td style="text-align: right;">5,44</td>
+<td style="text-align: left;">profitabel</td>
+<td style="text-align: right;">−18.702 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">prospecting-mode</td>
+<td style="text-align: right;">49.617 €</td>
+<td style="text-align: right;">3,83</td>
+<td style="text-align: right;">2,71</td>
+<td style="text-align: right;">5,39</td>
+<td style="text-align: left;">Verlust</td>
+<td style="text-align: right;">−24.677 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">shopping-elektronik</td>
+<td style="text-align: right;">44.038 €</td>
+<td style="text-align: right;">5,39</td>
+<td style="text-align: right;">4,97</td>
+<td style="text-align: right;">4,99</td>
+<td style="text-align: left;">profitabel</td>
+<td style="text-align: right;">−165 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">prospecting-pflege</td>
+<td style="text-align: right;">30.835 €</td>
+<td style="text-align: right;">3,76</td>
+<td style="text-align: right;">2,87</td>
+<td style="text-align: right;">2,22</td>
+<td style="text-align: left;">Verlust</td>
+<td style="text-align: right;">+9.087 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">search-marke</td>
+<td style="text-align: right;">20.347 €</td>
+<td style="text-align: right;">8,78</td>
+<td style="text-align: right;">8,35</td>
+<td style="text-align: right;">3,82</td>
+<td style="text-align: left;">profitabel</td>
+<td style="text-align: right;">+24.134 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">retargeting-alle</td>
+<td style="text-align: right;">16.662 €</td>
+<td style="text-align: right;">7,91</td>
+<td style="text-align: right;">5,87</td>
+<td style="text-align: right;">4,00</td>
+<td style="text-align: left;">profitabel</td>
+<td style="text-align: right;">+7.783 €</td>
+</tr>
+</tbody>
+</table>
+<p>Legt man den gemeldeten ROAS und die Durchschnittsschwelle zugrunde, gelten fünf von sieben Kampagnen als profitabel. Rechnet man dagegen mit dem Umsatz aus dem Shop und dem Break-even der jeweiligen Kampagne, bleiben drei übrig. Bei vier Kampagnen kippt das Urteil, und zwar in beide Richtungen. Besonders deutlich wird das bei der Pflegekampagne auf Meta: Mit einem ROAS von 3,76 wirkt sie schwach und wäre nach der Faustformel vermutlich abgeschaltet worden. Tatsächlich erwirtschaftet sie gut 9.000 Euro, weil sich ihre Produkte schon ab einem ROAS von 2,22 rechnen.</p>
+<h2>Lohnt sich mehr Budget? Der Grenz-ROAS</h2>
+<p>Auch ein korrekt berechneter Break-even beantwortet nur die Frage, ob eine Kampagne insgesamt Geld verdient. Ob man ihr Budget erhöhen oder senken sollte, ist eine andere Frage. Dafür kommt es darauf an, was der zuletzt ausgegebene Euro noch bringt. Bei fast jeder Kampagne nimmt dieser Ertrag ab, je mehr Budget sie bekommt, weil zuerst die Menschen erreicht werden, die ohnehin kurz vor dem Kauf stehen.</p>
+<p>Diesen sogenannten Grenz-ROAS kann man aus den eigenen Daten schätzen, sofern das Budget in der Vergangenheit geschwankt hat. Dazu vergleichen wir Wochen mit niedrigem und hohem Budget und sehen uns an, wie stark der Umsatz mitgeht. Gerade bei kleineren Kampagnen ist diese Schätzung unsicher, deshalb geben wir immer eine Bandbreite an. Ein klares Urteil gibt es nur, wenn die gesamte Bandbreite unter oder über dem Break-even liegt.</p>
+<p><img alt="Je Kampagne: Durchschnitts-ROAS, Grenz-ROAS mit 80-Prozent-Intervall und Break-even. Bei retargeting-alle liegt der Durchschnitt bei 5,83, der Grenz-ROAS bei 1,81." src="/artikel/break-even-roas-berechnen/abb4-grenz-roas.png" /></p>
+<p>Am deutlichsten zeigt sich der Effekt beim Retargeting. Im Durchschnitt erreicht die Kampagne einen ROAS von 5,83 und liegt damit klar über ihrer Schwelle von 4,00. Der letzte Euro bringt allerdings nur noch etwa 1,81 Euro Umsatz, die Bandbreite reicht von 0,96 bis 2,59. Die Kampagne lohnt sich also durchaus, nur eben nicht in ihrer jetzigen Größe. Bei drei anderen Kampagnen reichen die Daten für kein eindeutiges Urteil. Dort ist ein geplanter Budgettest ehrlicher als jede Rechnung.</p>
+<h2>Wie wir vorgehen</h2>
+<p>Die Rechnung selbst ist kein Hexenwerk. Der eigentliche Aufwand liegt darin, vier Datenquellen sauber zusammenzuführen: die Bestellungen aus dem Shop, die Einkaufspreise aus der Warenwirtschaft, die Retouren auf Positionsebene und die Kosten aus den Werbekonten. Jedes dieser Systeme bezeichnet dieselben Dinge anders. Deshalb trennen wir das Einlesen der Daten strikt von der Berechnung. Eine Übersetzungsschicht legt fest, welche Spalte aus welchem System welchem Feld entspricht:</p>
+<pre><code class="language-yaml">bestellpositionen:
+  shopify:
+    order_id: &quot;Name&quot;
+    sku: &quot;Lineitem sku&quot;
+    unit_price_gross: &quot;Lineitem price&quot;
+  jtl:
+    order_id: &quot;Auftragsnummer&quot;
+    sku: &quot;Artikelnummer&quot;
+    unit_price_gross: &quot;VK Brutto&quot;
+</code></pre>
+<p>Arbeitet ein Shop mit Shopware, JTL oder einem Marktplatz statt mit Shopify, muss nur diese Zuordnung angepasst werden. Die Berechnung bleibt dieselbe und wird für jede Datenquelle mit denselben Tests geprüft.</p>
+<p>Bevor gerechnet wird, prüfen wir die Daten. Typische Funde sind Kampagnennamen, die nicht zum <code>utm_campaign</code> passen, Artikel ohne Einkaufspreis und Bestellungen aus den letzten Wochen, deren Retouren noch unterwegs sind. Jeder dieser Punkte verschiebt den Break-even, und zwar meist nach unten, also in die Richtung, die das Ergebnis besser aussehen lässt, als es ist.</p>
+<p>Am Ende steht ein Ziel-ROAS je Produktgruppe, der sich direkt umsetzen lässt. Weil Google Ads den Ziel-ROAS pro Kampagne steuert, sollten Produktgruppen mit sehr unterschiedlichen Schwellen in eigenen Kampagnen laufen. Getrennt werden sie über benutzerdefinierte Labels im Produktfeed. Ein monatlicher Lauf hält die Schwellen anschließend mit den neuen Retouren und Einkaufspreisen aktuell.</p>
+<h2>Woran Sie erkennen, dass Ihr Break-even nicht stimmt</h2>
+<p>Ob sich ein genauerer Blick lohnt, lässt sich meist schon an einigen Anzeichen ablesen:</p>
+<ul>
+<li>Sie arbeiten mit einer einzigen Zahl für den ganzen Shop, obwohl sich Marge oder Retourenquote zwischen den Sortimenten deutlich unterscheiden.</li>
+<li>Der ROAS im Werbekonto ist stabil, der Deckungsbeitrag nach Werbung im Monatsabschluss sinkt trotzdem.</li>
+<li>Die Kampagne mit dem besten ROAS bekommt seit Monaten mehr Budget, der Umsatz wächst aber kaum mit.</li>
+<li>Niemand kann sagen, wie viel Prozent der Bestellungen einer Kampagne zurückgeschickt werden.</li>
+</ul>
+<h2>Was die Rechnung nicht leisten kann</h2>
+<p>Die Zuordnung über <code>utm_campaign</code> ist ein Last-Click-Blick aus Sicht des Shops. Sie unterschätzt Kampagnen, die früh in der Kaufentscheidung wirken, und sagt nichts darüber, wie viele dieser Käufe auch ohne Werbung zustande gekommen wären. Vor größeren Budgetverschiebungen gehört deshalb ein Inkrementalitätstest dazu. Fixkosten wie Personal und Miete sind in der Rechnung ebenfalls nicht enthalten, sie werden über den Gewinnanteil im Ziel-ROAS abgedeckt. Und Neukunden, die später wieder kaufen, dürfen bei der ersten Bestellung durchaus teurer sein. Das ist allerdings ein eigenes Thema mit einer eigenen Rechnung.</p>
+<p>Trotzdem ist der Wechsel von der Durchschnittsmarge zur Schwelle je Produktgruppe der Schritt mit der größten Wirkung. Er braucht keine neue Software, nur die Daten, die in Shop, Warenwirtschaft und Werbekonten ohnehin vorhanden sind. Im Demo-Shop entscheidet er darüber, ob die Werbung Geld verdient oder Geld kostet.</p>
+<hr />
+<p><em>Alle Zahlen stammen aus einem simulierten Demo-Shop und sind keine Kundenergebnisse. Sie möchten wissen, wo die Schwellen in Ihrem Shop liegen? Schreiben Sie uns eine <a href="mailto:stefan.buchholz@datarix.org?subject=Break-even-ROAS%20je%20Produktgruppe">E-Mail</a>. Mehr zum Thema: <a href="/leistung-ec-marge.html">Deckungsbeitrag im Onlineshop</a>, <a href="/leistung-ec-marketing-messung.html">Marketing-Messung</a>, <a href="/leistung-ec-retouren.html">Retouren</a>.</em></p><h2>Häufige Fragen</h2><div class="faq"><details><summary>Wie berechne ich den Break-even-ROAS?</summary><p>Teilen Sie den Bestellwert, so wie ihn Ihr Werbekonto meldet, durch den Deckungsbeitrag vor Werbung. Der Deckungsbeitrag ist der Nettoumsatz nach Retouren minus Wareneinsatz, Versand, Zahlungsgebühren und Retourenkosten. Rechnen Sie das je Produktgruppe, wenn Marge oder Retourenquote zwischen den Gruppen deutlich auseinandergehen.</p></details><details><summary>Warum ist der ROAS im Werbekonto höher als im Shop?</summary><p>Werbekonten melden den Kaufwert meist brutto und vor Retouren, zählen oft auch View-Through-Käufe und rechnen dieselbe Bestellung teils mehreren Kanälen zu. Im Beispiel dieses Artikels lag der gemeldete Wert 17 Prozent über dem, was im Shop über die Kampagnen ankam.</p></details><details><summary>Wie berechne ich den Ziel-ROAS?</summary><p>Ziel-ROAS = Bestellwert ÷ (Deckungsbeitrag vor Werbung − gewünschter Gewinn). Den Gewinn setzen Sie als Anteil am Nettoumsatz an, etwa 10 Prozent. In Google Ads tragen Sie den Wert in Prozent ein, aus 3,5 werden 350 %.</p></details><details><summary>Was ist der Grenz-ROAS?</summary><p>Der Grenz-ROAS misst, wie viel Umsatz der zuletzt ausgegebene Euro bringt. Er liegt fast immer unter dem Durchschnitts-ROAS. Liegt er unter dem Break-even, verliert das zusätzliche Budget Geld, auch wenn die Kampagne im Schnitt profitabel aussieht.</p></details></div></div><section class="cta" id="kontakt"><div class="wrap"><h2 class="ui">Welche Frage soll Ihre Datenlage als Nächstes beantworten?</h2><a class="btn p" href="mailto:stefan.buchholz@datarix.org?subject=Anfrage">Anfrage per E-Mail</a></div></section></main>
+<footer><div class="wrap"><span>Datarix GmbH · Ratingen</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span><span>Cookiefreie Statistik</span></div></footer><div id="lb" style="display:none;position:fixed;inset:0;z-index:99;background:rgba(15,22,38,.88);align-items:center;justify-content:center;padding:30px;cursor:zoom-out"><img style="max-width:96vw;max-height:92vh;border-radius:8px;background:#fff"></div><script>document.querySelectorAll('.frame img').forEach(i=>{i.style.cursor='zoom-in';i.onclick=()=>{const b=document.getElementById('lb');b.firstChild.src=i.src;b.style.display='flex'}});document.getElementById('lb').onclick=e=>e.currentTarget.style.display='none'</script></body></html>
