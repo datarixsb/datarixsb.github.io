@@ -1,0 +1,218 @@
+<!doctype html><html lang="de"><head><base href="/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Customer Lifetime Value berechnen: Kohorten statt Formel | Datarix</title><meta name="description" content="Customer Lifetime Value berechnen mit Deckungsbeitrag und Kohorten: So sehen Sie je Kanal, wie viel ein Neukunde kosten darf und wann er sich bezahlt macht."><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Customer Lifetime Value berechnen: Kohorten statt Formel", "description": "Customer Lifetime Value berechnen mit Deckungsbeitrag und Kohorten: So sehen Sie je Kanal, wie viel ein Neukunde kosten darf und wann er sich bezahlt macht.", "datePublished": "2026-12-14", "author": {"@type": "Person", "name": "Stefan Buchholz"}, "publisher": {"@type": "Organization", "name": "Datarix GmbH", "url": "https://datarix.org/"}, "mainEntityOfPage": "https://datarix.org/artikel/customer-lifetime-value-berechnen/", "image": "https://datarix.org/artikel/customer-lifetime-value-berechnen/abb2-amortisation-je-kanal.png", "keywords": "Customer Lifetime Value berechnen, CLV berechnen, CLV Formel, Kundenwert Onlineshop, Kosten je Neukunde, Kohortenanalyse"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich den Customer Lifetime Value?", "acceptedAnswer": {"@type": "Answer", "text": "Die übliche Formel lautet: durchschnittlicher Bestellwert mal Bestellungen je Kunde und Jahr mal Kundenlebensdauer in Jahren. Aussagekräftiger ist es, den Deckungsbeitrag je Kunde in Kohorten aufzusummieren, also für alle Kunden mit gleichem Erstkaufmonat zu verfolgen, was sie nach 3, 12 und 24 Monaten eingebracht haben."}}, {"@type": "Question", "name": "Warum sollte der CLV mit Deckungsbeitrag statt Umsatz gerechnet werden?", "acceptedAnswer": {"@type": "Answer", "text": "Weil ein Neukunde nur aus dem bezahlt werden kann, was nach Ware, Versand, Zahlungsgebühren und Retouren übrig bleibt. Im Beispiel dieses Artikels lag der Umsatz-CLV bei 158 Euro, der Deckungsbeitrag je Kunde nach 24 Monaten aber nur bei 41 Euro."}}, {"@type": "Question", "name": "Wie viel darf ein Neukunde kosten?", "acceptedAnswer": {"@type": "Answer", "text": "So viel, wie er innerhalb der Zeit an Deckungsbeitrag einbringt, in der sich die Werbung bezahlt machen soll. Bei einem Ziel von 12 Monaten ist das der aufsummierte Deckungsbeitrag nach 12 Monaten, und zwar je Einstiegskanal, nicht als Durchschnitt über alle Kunden."}}, {"@type": "Question", "name": "Was ist eine Kohortenanalyse beim Kundenwert?", "acceptedAnswer": {"@type": "Answer", "text": "Kunden werden nach dem Monat ihres ersten Kaufs gruppiert. Für jede Gruppe sieht man, wie sich Bestellungen und Deckungsbeitrag in den Folgemonaten entwickeln. So vermischen sich neue und langjährige Kunden nicht, und man erkennt, ob sich die Qualität der Neukunden verändert."}}]}]</script><script defer src="https://cloud.umami.is/script.js" data-website-id="eb66e812-d8f4-4c2d-8a75-fb05d68a933d" data-domains="datarix.org"></script><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/assets/favicon-32x32.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" href="/assets/fonts/saira-latin-4.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin-2.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/fonts.css"><link rel="canonical" href="https://datarix.org/artikel/customer-lifetime-value-berechnen/"><link rel="stylesheet" href="/assets/base.css"><style>
+.crumb{font-size:14px;color:var(--mu);padding-top:34px}.crumb a:hover{color:var(--pu)}
+.dh{padding-top:14px;padding-bottom:10px}.dh h1{font-size:clamp(32px,4.6vw,52px);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:12px 0 14px;max-width:22ch}
+.dh p.l{font-size:19px;color:var(--mu);max-width:680px}
+.dg{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;padding-top:30px;padding-bottom:30px;align-items:start}
+.dg h2{font-size:22px;margin:26px 0 6px}.dg h2:first-child{margin-top:0}.dg p{color:var(--ink)}
+.figs{display:grid;gap:18px}.figs figure img{padding:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{font-family:Saira;font-weight:600;font-size:14px;padding:7px 15px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);transition:.2s}.chip:hover{border-color:var(--cy-d);color:var(--cy-d)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(47,47,65,.12)}
+.card .vis{background:#fff;border-bottom:1px solid var(--line);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden}.card .vis img{width:100%;height:100%;object-fit:contain;padding:6px}
+.card .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}.card h3{font-size:18px;line-height:1.3;font-weight:600}.card p{font-size:14.5px;color:var(--mu);line-height:1.5}
+.card .more{margin-top:auto;font-family:Saira;font-size:14px;font-weight:600;color:var(--pu-d)}.card .more::after{content:" →"}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.shot .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#f1f0f6;border-bottom:1px solid var(--line);font-size:12px;color:var(--mu)}.shot .bar i{width:10px;height:10px;border-radius:50%;background:#d6d3e4;display:block}
+.shot .body{aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;background:repeating-linear-gradient(135deg,#faf9fd 0 14px,#f4f2fa 14px 28px);color:var(--mu);font-size:14px}.shot .body b{font-family:Saira;font-size:18px;color:var(--ink)}
+.phold{font-size:12px;color:var(--cy-d);font-family:Saira;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.art{max-width:760px;margin:0 auto;padding-top:20px;padding-bottom:30px}.art p{margin:0 0 18px;font-size:18px}.art figure{margin:22px 0 28px}
+.todo{background:#fff8e6;border:1px dashed #e2b93b;border-radius:12px;padding:10px 14px;font-size:14px;margin:18px 0}
+.frame{margin:0 0 18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(47,47,65,.08)}
+.fbar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#f1f0f6;border-bottom:1px solid var(--line);font-size:12px;color:var(--mu)}.fbar i{width:10px;height:10px;border-radius:50%;background:#d6d3e4;display:block}.fbar span{margin-left:8px}
+.fbody{background:repeating-linear-gradient(135deg,#faf9fd 0 14px,#f4f2fa 14px 28px);padding:14px;display:flex;justify-content:center}.figs .frame .fbody img,.frame .fbody img{display:block;width:auto;max-width:100%;height:auto;border:0;padding:0;background:none;border-radius:6px}
+.fbody.dk{background:#0f1626}.src{display:block;margin-top:4px;font-size:12px}.src a{text-decoration:underline;text-underline-offset:3px}.frame figcaption{padding:10px 14px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--mu);background:#fff}
+.card .vis.tv{padding:0;background:repeating-linear-gradient(135deg,#faf9fd 0 14px,#f4f2fa 14px 28px)}.card .vis.tv.dk{background:#0f1626}.card .vis.tv img{width:100%;height:100%;object-fit:contain;padding:8px;border:0}
+.il{color:var(--pu-d);text-decoration:underline;text-decoration-color:rgba(151,89,228,.35);text-underline-offset:3px}.il:hover{text-decoration-color:currentColor}
+ul.tl{margin:6px 0 14px 20px}ul.tl li{margin:4px 0}.faq details{border-top:1px solid var(--line);padding:12px 4px}.faq summary{cursor:pointer;font-family:Saira;font-weight:600;font-size:17px}.faq details p{margin:8px 0 0;color:var(--mu)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 26px}.facts div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.facts dt{font-family:Saira;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}.facts dd{margin:2px 0 0;font-weight:500}
+.agenda{display:grid;gap:12px;margin:10px 0 24px}.mod{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}.mod>b{font-family:Saira;font-size:20px;color:var(--pu);min-width:26px}.mod h3{font-size:17px;margin-bottom:4px}.mod p{font-size:15px;color:var(--mu);margin:0 0 6px}.mod ul{margin:4px 0 0 18px;font-size:15px;color:var(--ink)}
+.dg.one{grid-template-columns:minmax(0,820px)}.sidebox{position:sticky;top:90px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 14px 34px rgba(47,47,65,.07)}.sidebox h3{font-size:18px;margin-bottom:12px}.sidebox .facts{grid-template-columns:1fr;margin-bottom:16px}.sidebox .btn{display:block;text-align:center}
+.sidecards{display:grid;gap:14px}.sc{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:.2s}.sc:hover{border-color:var(--pu);transform:translateY(-2px)}.sc b{font-family:Saira;font-size:18px;color:var(--pu-d)}.sc span{font-size:14px;color:var(--mu)}
+mark.td{background:#fff1b8;padding:0 3px;border-radius:3px}
+.acards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 50px rgba(47,47,65,.07);border-top:5px solid var(--pu)}.acard.bi{border-top-color:var(--cy)}
+.acard h2{font-size:28px;line-height:1.15;margin-top:4px}.acard h2 a:hover{color:var(--pu)}.acard .al{color:var(--mu)}.acard .btn{align-self:flex-start;margin-top:8px}
+.svc{list-style:none;margin:4px 0 0}.svc li{border-top:1px solid var(--line)}
+.svc a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 6px;transition:.2s;border-radius:8px}
+.svc a b{font-family:Saira;font-size:16px;font-weight:500;color:var(--pu-d);text-decoration:underline;text-decoration-color:rgba(151,89,228,.35);text-underline-offset:4px;text-decoration-thickness:1px}.svc a:hover b{text-decoration-color:currentColor}
+.acard.bi .svc a b{color:var(--cy-d)}.svc a small{font-size:13px;color:var(--mu);text-align:right}.svc a::after{content:"→";order:3;font-weight:500;color:var(--pu)}.acard.bi .svc a::after{color:var(--cy-d)}
+.svc a:hover{background:var(--pu-l)}.acard.bi .svc a:hover{background:var(--cy-l)}
+.subtabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 4px}.subtabs a{font-family:Saira;font-weight:600;padding:9px 20px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--mu)}.subtabs a:hover{color:var(--ink);border-color:var(--ink)}.subtabs a.on{background:var(--ink);color:#fff;border-color:transparent}
+@media(max-width:920px){.dg,.cards,.acards{grid-template-columns:1fr}.svc a{flex-direction:column;gap:2px}.svc a small{text-align:left}}
+</style><meta property="og:type" content="article"><meta property="og:title" content="Customer Lifetime Value berechnen: Kohorten statt Formel"><meta property="og:description" content="Customer Lifetime Value berechnen mit Deckungsbeitrag und Kohorten: So sehen Sie je Kanal, wie viel ein Neukunde kosten darf und wann er sich bezahlt macht."><meta property="og:url" content="https://datarix.org/artikel/customer-lifetime-value-berechnen/"><meta property="og:image" content="https://datarix.org/artikel/customer-lifetime-value-berechnen/abb2-amortisation-je-kanal.png"><link rel="alternate" type="application/rss+xml" title="Datarix Artikel" href="https://datarix.org/artikel/index.xml"></head><body>
+<header><div class="wrap"><a href="index.html"><img src="/assets/logo_website_arial.svg" alt="Datarix"></a><button class="burger" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menü">☰</button><nav><a class="" href="leistungen.html">Leistungen</a><a class="" href="technologien.html">Technologien</a><a class="" href="wissen.html">Wissen</a><a class="" href="leistung-schulungen.html">Schulungen</a><a class="" href="artikel/">Artikel</a><a class="" href="index.html#kontakt">Kontakt</a></nav></div></header>
+<main><div class="wrap crumb"><a href="index.html">Start</a> / <a href="artikel/">Artikel</a> / Customer Lifetime Value berechnen: Kohorten statt Formel</div><div class="wrap dh"><span class="tagx t-ec">E-Commerce</span><h1 style="max-width:28ch">Customer Lifetime Value berechnen: Kohorten statt Formel</h1><p class="l">Customer Lifetime Value berechnen mit Deckungsbeitrag und Kohorten: So sehen Sie je Kanal, wie viel ein Neukunde kosten darf und wann er sich bezahlt macht.</p><p class="ameta">14. Dezember 2026 · KW 51/2026 · 9 Min. Lesezeit · Stefan Buchholz</p></div><style>
+.art h2{font-size:26px;line-height:1.2;margin:38px 0 14px}.art h3{font-size:20px;margin:26px 0 10px}
+.art ul,.art ol{margin:0 0 18px 22px;font-size:18px}.art li{margin:6px 0}
+.art table{border-collapse:collapse;margin:10px 0 26px;font-size:14px;display:block;overflow-x:auto;max-width:100%}
+.art th,.art td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.art th{white-space:normal;vertical-align:bottom;line-height:1.25;font-family:Saira;font-weight:600;background:#faf9fd}
+.art pre{background:#f6f5fb;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;margin:0 0 20px}
+.art code{font-size:.92em;background:#f3f1fa;padding:1px 5px;border-radius:5px}.art pre code{background:none;padding:0}
+.art img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:10px 0 26px}
+.art strong{font-weight:600}.art hr{border:0;border-top:1px solid var(--line);margin:34px 0}.art em{color:var(--mu)}
+.ameta{color:var(--mu);font-size:15px;margin-top:10px}.alist{display:flex;flex-direction:column;gap:18px;max-width:860px}
+.aitem{display:grid;grid-template-columns:220px 1fr;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;align-items:center}
+.aitem img{width:100%;border-radius:12px;border:1px solid var(--line)}.aitem h2{font-size:22px;line-height:1.2;margin:6px 0}.aitem p{color:var(--mu)}
+@media(max-width:720px){.aitem{grid-template-columns:1fr}}
+</style><div class="wrap art"><p>Wie viel darf ein Neukunde kosten? Spätestens wenn die Werbekosten steigen, landet diese Frage auf dem Tisch, und die übliche Antwort lautet: so viel, wie der Kunde über die Zeit wert ist. Also muss man den Customer Lifetime Value berechnen, kurz CLV. Dafür gibt es eine bekannte Formel, und mit ihr kommen viele Shops auf Werte, neben denen die Kosten für einen Neukunden harmlos aussehen.</p>
+<p>Genau darin liegt das Risiko. Die gängige Formel rechnet mit Umsatz statt mit dem, was nach Ware, Versand und Retouren übrig bleibt. Und sie bildet einen Durchschnitt über alle Kunden, egal ob sie über eine teure Anzeige, einen Rabattcode oder eine Empfehlung in den Shop gekommen sind. Für die Frage, welche Neukunden sich lohnen, ist dieser Durchschnitt wenig hilfreich.</p>
+<p>Wir haben das an einem simulierten Onlineshop durchgerechnet. Nach der Formel ist ein Kunde dort 158 Euro wert. Was er nach 24 Monaten tatsächlich an Deckungsbeitrag eingebracht hat, sind 41 Euro. Von drei bezahlten Einstiegskanälen holt nur einer seine Kosten in dieser Zeit wieder herein, und ausgerechnet der günstigste Kanal ist der schlechteste. Wie man den Kundenwert stattdessen aus den eigenen Bestelldaten ableitet und daraus eine Obergrenze für die Kosten je Neukunde macht, zeigen wir Schritt für Schritt.</p>
+<h2>Worum es eigentlich geht</h2>
+<p>Der Customer Lifetime Value beschreibt, was ein Kunde über die gesamte Dauer seiner Beziehung zum Shop einbringt. Ihm gegenüber stehen die Kosten, die nötig waren, um ihn zu gewinnen, meist als Kosten je Neukunde bezeichnet. Wer 30 Euro Werbung ausgibt, um einen Kunden zu gewinnen, der beim ersten Einkauf nur 20 Euro Deckungsbeitrag bringt, macht zunächst Verlust. Ob sich das lohnt, hängt allein davon ab, ob und wann dieser Kunde wiederkommt.</p>
+<p>Diese Rechnung ist im Onlinehandel wichtiger geworden, weil Neukunden über Anzeigen teurer werden und viele Shops ihre Werbung bewusst mit Verlust beim ersten Kauf fahren. Das ist eine legitime Strategie, aber nur, wenn die späteren Käufe die Lücke tatsächlich schließen. Ein zu hoch angesetzter Kundenwert führt dazu, dass Budgets wachsen, während jeder neue Kunde das Ergebnis ein Stück schlechter macht.</p>
+<h2>Customer Lifetime Value berechnen: die übliche Formel</h2>
+<p>Die Formel, die man in fast jedem Ratgeber findet, besteht aus drei Teilen:</p>
+<p><strong>CLV = durchschnittlicher Bestellwert × Bestellungen je Kunde und Jahr × Kundenlebensdauer in Jahren</strong></p>
+<p>Die Lebensdauer wird meist aus der Wiederkehrrate abgeleitet, also dem Anteil der Kunden des Vorjahres, die im laufenden Jahr wieder gekauft haben: Lebensdauer = 1 ÷ (1 − Wiederkehrrate).</p>
+<p>Für den Demo-Shop sieht das so aus. Er verkauft Pflegeprodukte, Geschenksets, Mode und Elektronikzubehör und hat in knapp drei Jahren 32.938 Kunden mit 57.262 Bestellungen und einem Bestellwert von 4,51 Mio. Euro. In den letzten zwölf Monaten lag der durchschnittliche Bestellwert bei 79 Euro, ein Kunde hat im Schnitt 1,6-mal bestellt, und 21 Prozent der Kunden aus dem Vorjahr haben wieder gekauft. Daraus ergibt sich eine Lebensdauer von 1,26 Jahren und ein Kundenwert von 158 Euro. Die Daten sind simuliert, folgen aber typischen Mustern aus dem Handel.</p>
+<h2>Der erste Fehler steckt in der Basis</h2>
+<p>Mit 158 Euro im Kopf wirken 35 oder 40 Euro für einen Neukunden günstig. Nur sind 158 Euro Umsatz, und davon gehen Mehrwertsteuer, Ware, Versand, Zahlungsgebühren und Retouren ab. Im Demo-Shop bleibt von jedem Euro Bestellwert vor Werbung ein Deckungsbeitrag von knapp 27 Cent übrig.</p>
+<p><img alt="Balkendiagramm: Formel-CLV auf Umsatzbasis 158 Euro, Formel mal Deckungsbeitragsquote 42 Euro, Umsatz je Kunde nach 24 Monaten 153 Euro, Deckungsbeitrag je Kunde nach 24 Monaten 41 Euro." src="/artikel/customer-lifetime-value-berechnen/abb1-clv-formel-vs-daten.png" /></p>
+<p>Rechnet man den Kundenwert direkt aus den Bestellungen, also für jeden Kunden alles aufsummiert, was er in den ersten 24 Monaten gekauft hat, kommt man auf 153 Euro Umsatz und 41 Euro Deckungsbeitrag. Interessant ist, dass die Formel, mit der Deckungsbeitragsquote multipliziert, im Durchschnitt mit 42 Euro gar nicht weit danebenliegt. Der größte Fehler liegt also nicht in der Formel selbst, sondern darin, Umsatz als Kundenwert zu behandeln. Wer die Kosten je Neukunde gegen 158 Euro statt gegen 41 Euro abwägt, hält Kampagnen für profitabel, die es nicht sind.</p>
+<p>Der Durchschnitt hat allerdings noch ein zweites Problem, und das ist schwerer zu sehen.</p>
+<h2>Kohorten statt Durchschnitt</h2>
+<p>Ein Durchschnitt über alle Kunden mischt Menschen, die vor drei Jahren zum ersten Mal bestellt haben, mit solchen, die erst seit letzter Woche dabei sind. Er sagt nichts darüber, wie schnell ein Kunde seinen Wert erreicht, und er verdeckt, dass Kunden aus verschiedenen Kanälen sich völlig unterschiedlich verhalten.</p>
+<p>Deshalb rechnen wir in Kohorten. Für jeden Kunden summieren wir den Deckungsbeitrag aller Bestellungen auf, gezählt ab dem ersten Kauf: was er mit der Erstbestellung gebracht hat, was nach drei Monaten, nach zwölf und nach 24 Monaten. Für jeden dieser Zeitpunkte zählen nur Kunden, die schon lange genug dabei sind. Sonst würden die jungen Kunden den Wert nach unten ziehen, obwohl sie ihre Wiederkäufe nur noch nicht getätigt haben.</p>
+<p>Im Demo-Shop bringt ein Kunde mit der ersten Bestellung im Schnitt 20 Euro Deckungsbeitrag, nach zwölf Monaten sind es 35 Euro und nach 24 Monaten 41 Euro. Nur 34 Prozent der Kunden bestellen innerhalb eines Jahres ein zweites Mal. Der Großteil des Kundenwerts entsteht also schon im ersten Jahr, danach kommt nur noch wenig hinzu.</p>
+<h2>Der Einstiegskanal entscheidet</h2>
+<p>Interessant wird es, wenn man die Kohorten nach dem Kanal trennt, über den ein Kunde zum ersten Mal gekauft hat. Dafür genügt der Kampagnenparameter <code>utm_campaign</code> der ersten Bestellung. Diesen Werten stellen wir die Kosten je Neukunde gegenüber: alle Ausgaben einer Neukunden-Kampagne, geteilt durch die Zahl der Kunden, die über sie zum ersten Mal bestellt haben.</p>
+<p><img alt="Liniendiagramm: aufsummierter Deckungsbeitrag je Kunde über 24 Monate je Einstiegskanal, mit gestrichelten Linien für die Kosten je Neukunde. Google Shopping erreicht seine Kosten von 35 Euro nach 10 Monaten, Meta Neukunden und Meta mit Rabatt erreichen ihre Kosten nicht." src="/artikel/customer-lifetime-value-berechnen/abb2-amortisation-je-kanal.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Einstiegskanal</th>
+<th style="text-align: right;">Neukunden</th>
+<th style="text-align: right;">Kosten je Neukunde</th>
+<th style="text-align: right;">DB Erstkauf</th>
+<th style="text-align: right;">DB 12 Monate</th>
+<th style="text-align: right;">DB 24 Monate</th>
+<th style="text-align: right;">Kosten eingespielt</th>
+<th style="text-align: right;">Ergebnis nach 24 Monaten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Meta Neukunden</td>
+<td style="text-align: right;">7.251</td>
+<td style="text-align: right;">42 €</td>
+<td style="text-align: right;">21 €</td>
+<td style="text-align: right;">32 €</td>
+<td style="text-align: right;">35 €</td>
+<td style="text-align: right;">nein</td>
+<td style="text-align: right;">−7 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">Google Shopping</td>
+<td style="text-align: right;">8.514</td>
+<td style="text-align: right;">35 €</td>
+<td style="text-align: right;">22 €</td>
+<td style="text-align: right;">36 €</td>
+<td style="text-align: right;">40 €</td>
+<td style="text-align: right;">nach 10 Monaten</td>
+<td style="text-align: right;">5 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">Meta mit 25 % Rabatt</td>
+<td style="text-align: right;">4.628</td>
+<td style="text-align: right;">23 €</td>
+<td style="text-align: right;">9 €</td>
+<td style="text-align: right;">12 €</td>
+<td style="text-align: right;">11 €</td>
+<td style="text-align: right;">nein</td>
+<td style="text-align: right;">−11 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">Organisch/Direkt</td>
+<td style="text-align: right;">12.545</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">22 €</td>
+<td style="text-align: right;">45 €</td>
+<td style="text-align: right;">55 €</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+</tr>
+</tbody>
+</table>
+<p>Google Shopping ist der einzige bezahlte Kanal, der seine Kosten innerhalb von zwei Jahren wieder einspielt. Nach zehn Monaten ist der Punkt erreicht, nach 24 Monaten bleiben 5 Euro je Kunde übrig. Die Neukunden-Kampagne auf Meta kommt nah heran, bleibt aber mit 35 Euro Deckungsbeitrag unter ihren Kosten von 42 Euro.</p>
+<p>Am deutlichsten ist der Fall der Rabattkampagne. Mit 23 Euro je Neukunde ist sie mit Abstand der günstigste Kanal und sieht in jedem Werbebericht gut aus. Der Rabatt von 25 Prozent drückt aber schon die erste Bestellung auf 9 Euro Deckungsbeitrag, und nur 16 Prozent dieser Kunden kaufen innerhalb eines Jahres erneut. Nach 24 Monaten fehlen je Kunde 11 Euro. Die günstigsten Neukunden sind hier die teuersten.</p>
+<p>Ein Durchschnitt von 41 Euro über alle Kunden hätte diese Unterschiede vollständig verdeckt. Er enthält auch die organischen Kunden, die ohne Werbung kommen, häufiger wiederkaufen und mit 55 Euro den Schnitt nach oben ziehen.</p>
+<h2>Was der erste Kauf verrät</h2>
+<p>Neben dem Kanal sagt auch das erste gekaufte Sortiment viel über den späteren Wert eines Kunden. Wer mit einem Pflegeprodukt einsteigt, kauft deutlich häufiger nach als jemand, der ein Geschenk bestellt hat.</p>
+<p><img alt="Gruppierte Balken je Erstkauf-Sortiment: Deckungsbeitrag je Kunde nach Erstbestellung, 12 und 24 Monaten. Pflege 23, 58 und 71 Euro, Elektronik 24, 33 und 36 Euro, Mode 16, 28 und 31 Euro, Geschenke 19, 25 und 27 Euro." src="/artikel/customer-lifetime-value-berechnen/abb3-kundenwert-nach-erstkauf.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Erstkauf</th>
+<th style="text-align: right;">Kunden</th>
+<th style="text-align: right;">Wiederkauf in 12 Monaten</th>
+<th style="text-align: right;">DB Erstbestellung</th>
+<th style="text-align: right;">DB nach 12 Monaten</th>
+<th style="text-align: right;">DB nach 24 Monaten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pflege</td>
+<td style="text-align: right;">7.713</td>
+<td style="text-align: right;">56 %</td>
+<td style="text-align: right;">23 €</td>
+<td style="text-align: right;">58 €</td>
+<td style="text-align: right;">71 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">Elektronik</td>
+<td style="text-align: right;">7.144</td>
+<td style="text-align: right;">27 %</td>
+<td style="text-align: right;">24 €</td>
+<td style="text-align: right;">33 €</td>
+<td style="text-align: right;">36 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mode</td>
+<td style="text-align: right;">10.543</td>
+<td style="text-align: right;">36 %</td>
+<td style="text-align: right;">16 €</td>
+<td style="text-align: right;">28 €</td>
+<td style="text-align: right;">31 €</td>
+</tr>
+<tr>
+<td style="text-align: left;">Geschenke</td>
+<td style="text-align: right;">7.538</td>
+<td style="text-align: right;">18 %</td>
+<td style="text-align: right;">19 €</td>
+<td style="text-align: right;">25 €</td>
+<td style="text-align: right;">27 €</td>
+</tr>
+</tbody>
+</table>
+<p>Bei der Erstbestellung liegen alle Sortimente nah beieinander, Elektronik sogar knapp vorn. Nach zwei Jahren ist ein Pflegekunde dagegen etwa doppelt so viel wert wie ein Elektronikkunde und gut zweieinhalbmal so viel wie jemand, der mit einem Geschenk eingestiegen ist. Für die Werbung bedeutet das: Kampagnen, die gezielt Einstiegsprodukte aus Sortimenten mit hoher Wiederkaufrate bewerben, dürfen je Neukunde mehr kosten als Kampagnen für Geschenke.</p>
+<h2>Wie viel darf ein Neukunde nun kosten?</h2>
+<p>Aus den Kohorten lässt sich eine einfache Regel ableiten. Legen Sie fest, in welcher Zeit sich ein Neukunde bezahlt machen soll, zum Beispiel zwölf Monate. Die Obergrenze für die Kosten je Neukunde ist dann der aufsummierte Deckungsbeitrag nach diesen zwölf Monaten, und zwar für den jeweiligen Kanal.</p>
+<p>Im Demo-Shop wären das 36 Euro für Google Shopping, 32 Euro für die Meta-Neukundenkampagne und 12 Euro für die Rabattkampagne. Die Meta-Kampagne müsste also knapp ein Viertel günstiger werden, um sich in einem Jahr zu tragen. Bei der Rabattkampagne hilft kein besseres Gebot, dort muss sich das Angebot ändern. In Google Ads und Meta lässt sich diese Obergrenze als Ziel-CPA für Neukunden-Kampagnen hinterlegen. Voraussetzung ist, dass die Plattform Neukunden von Bestandskunden unterscheiden kann, etwa über eine hochgeladene Kundenliste.</p>
+<p>Wie lang der Zeitraum sein darf, ist eine unternehmerische Entscheidung. Ein Shop mit knapper Liquidität wird eher mit sechs Monaten rechnen, ein gut finanzierter Shop kann 24 Monate ansetzen. Wichtig ist nur, dass beide Seiten der Rechnung auf derselben Basis stehen: Deckungsbeitrag gegen Werbekosten, je Kanal.</p>
+<h2>Wie wir vorgehen</h2>
+<p>Für diese Analyse braucht es keine neuen Werkzeuge, aber vier Datenquellen, die sauber zusammengeführt werden: die Bestellungen aus dem Shop mit einer stabilen Kunden-ID, die Einkaufspreise aus der Warenwirtschaft, die Retouren je Position und die Kosten aus den Werbekonten. Weil jedes System dieselben Dinge anders nennt, trennen wir das Einlesen strikt von der Berechnung. Eine Übersetzungsschicht legt fest, welche Spalte welchem Feld entspricht:</p>
+<pre><code class="language-yaml">bestellpositionen:
+  shopify:
+    customer_id: &quot;Email&quot;
+    unit_price_gross: &quot;Lineitem price&quot;
+    discount_gross: &quot;Discount Amount&quot;
+    ableiten:
+      campaign: {aus: &quot;Landing Site&quot;, regex: &quot;utm_campaign=([^&amp;]+)&quot;}
+</code></pre>
+<p>Arbeitet ein Shop mit Shopware oder JTL, wird nur diese Zuordnung angepasst. Die Berechnung bleibt gleich und wird mit denselben Tests geprüft.</p>
+<p>Vor der Rechnung steht eine Prüfung der Daten. Typische Funde sind Gastbestellungen ohne verwertbare Kunden-ID, eine Historie von weniger als zwei Jahren, Rabatte, die nur als Gesamtbetrag je Bestellung vorliegen und erst auf die Positionen verteilt werden müssen, und Kampagnennamen, die nicht zum <code>utm_campaign</code> passen. Jeder dieser Punkte verändert den Kundenwert, oft in die freundliche Richtung.</p>
+<p>Am Ende steht eine Tabelle je Einstiegskanal und Erstkauf-Sortiment, die sich monatlich mit den neuen Bestellungen aktualisieren lässt. Damit sieht man auch früh, wenn eine neue Kampagne zwar viele, aber schwächere Kunden bringt.</p>
+<h2>Woran Sie erkennen, dass Ihr Kundenwert zu hoch angesetzt ist</h2>
+<p>Ob sich ein genauerer Blick lohnt, zeigt sich meist an einigen Anzeichen:</p>
+<ul>
+<li>Der Kundenwert, mit dem Sie planen, ist ein Umsatzwert und wurde nie um Ware, Versand und Retouren bereinigt.</li>
+<li>Es gibt eine einzige Zahl für alle Kunden, obwohl Sie über sehr unterschiedliche Kanäle und Angebote gewinnen.</li>
+<li>Die Zahl der Neukunden steigt, der Deckungsbeitrag nach Werbung aber nicht.</li>
+<li>Rabattaktionen für Neukunden laufen seit Monaten, aber niemand weiß, wie oft diese Kunden ohne Gutschein wiederkommen.</li>
+</ul>
+<h2>Was die Rechnung nicht leisten kann</h2>
+<p>Der Einstiegskanal ist hier die Kampagne der ersten Bestellung, also ein Last-Click-Blick. Kunden, die eine Anzeige gesehen und später direkt bestellt haben, zählen als organisch. Die Kosten je Neukunde werden dadurch eher zu hoch und der organische Kanal eher zu gut dargestellt. Außerdem beruhen die Werte für 24 Monate zwangsläufig auf älteren Kohorten. Hat sich das Sortiment oder die Zielgruppe stark verändert, passen sie nicht mehr ganz zu heutigen Neukunden, deshalb lohnt der Blick auf die ersten zwölf Monate jüngerer Kohorten. Fixkosten sind nicht enthalten, sie müssen aus dem verbleibenden Deckungsbeitrag gedeckt werden.</p>
+<p>Trotzdem ändert die Rechnung die Diskussion über Werbebudgets grundlegend. Statt eines Kundenwerts, der jede Kampagne rechtfertigt, gibt es je Kanal eine klare Obergrenze für die Kosten eines Neukunden. Wenn Sie den <a href="/artikel/break-even-roas-berechnen/">Break-even-ROAS je Produktgruppe</a> schon kennen, ist das der nächste Schritt: Er bewertet nicht nur die erste Bestellung, sondern den ganzen Kunden.</p>
+<hr />
+<p><em>Alle Zahlen stammen aus einem simulierten Demo-Shop und sind keine Kundenergebnisse. Sie möchten wissen, was Ihre Neukunden je Kanal wirklich wert sind? Schreiben Sie uns eine <a href="mailto:stefan.buchholz@datarix.org?subject=Kundenwert%20je%20Kanal">E-Mail</a>. Mehr zum Thema: <a href="/leistung-ec-kundenwert.html">Kundenwert und Wiederkauf</a>, <a href="/leistung-ec-marketing-messung.html">Marketing-Messung</a>, <a href="/leistung-ec-marge.html">Deckungsbeitrag im Onlineshop</a>.</em></p><h2>Häufige Fragen</h2><div class="faq"><details><summary>Wie berechne ich den Customer Lifetime Value?</summary><p>Die übliche Formel lautet: durchschnittlicher Bestellwert mal Bestellungen je Kunde und Jahr mal Kundenlebensdauer in Jahren. Aussagekräftiger ist es, den Deckungsbeitrag je Kunde in Kohorten aufzusummieren, also für alle Kunden mit gleichem Erstkaufmonat zu verfolgen, was sie nach 3, 12 und 24 Monaten eingebracht haben.</p></details><details><summary>Warum sollte der CLV mit Deckungsbeitrag statt Umsatz gerechnet werden?</summary><p>Weil ein Neukunde nur aus dem bezahlt werden kann, was nach Ware, Versand, Zahlungsgebühren und Retouren übrig bleibt. Im Beispiel dieses Artikels lag der Umsatz-CLV bei 158 Euro, der Deckungsbeitrag je Kunde nach 24 Monaten aber nur bei 41 Euro.</p></details><details><summary>Wie viel darf ein Neukunde kosten?</summary><p>So viel, wie er innerhalb der Zeit an Deckungsbeitrag einbringt, in der sich die Werbung bezahlt machen soll. Bei einem Ziel von 12 Monaten ist das der aufsummierte Deckungsbeitrag nach 12 Monaten, und zwar je Einstiegskanal, nicht als Durchschnitt über alle Kunden.</p></details><details><summary>Was ist eine Kohortenanalyse beim Kundenwert?</summary><p>Kunden werden nach dem Monat ihres ersten Kaufs gruppiert. Für jede Gruppe sieht man, wie sich Bestellungen und Deckungsbeitrag in den Folgemonaten entwickeln. So vermischen sich neue und langjährige Kunden nicht, und man erkennt, ob sich die Qualität der Neukunden verändert.</p></details></div></div><section class="cta" id="kontakt"><div class="wrap"><h2 class="ui">Welche Frage soll Ihre Datenlage als Nächstes beantworten?</h2><a class="btn p" href="mailto:stefan.buchholz@datarix.org?subject=Anfrage">Anfrage per E-Mail</a></div></section></main>
+<footer><div class="wrap"><span>Datarix GmbH · Ratingen</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span><span>Cookiefreie Statistik</span></div></footer><div id="lb" style="display:none;position:fixed;inset:0;z-index:99;background:rgba(15,22,38,.88);align-items:center;justify-content:center;padding:30px;cursor:zoom-out"><img style="max-width:96vw;max-height:92vh;border-radius:8px;background:#fff"></div><script>document.querySelectorAll('.frame img').forEach(i=>{i.style.cursor='zoom-in';i.onclick=()=>{const b=document.getElementById('lb');b.firstChild.src=i.src;b.style.display='flex'}});document.getElementById('lb').onclick=e=>e.currentTarget.style.display='none'</script></body></html>
